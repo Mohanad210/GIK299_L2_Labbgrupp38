@@ -1,9 +1,14 @@
-﻿namespace GIK299_L2_Labbgrupp38;
+﻿using System.Text;
+
+namespace GIK299_L2_Labbgrupp38;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        Console.OutputEncoding = Encoding.UTF8;
+
+        Temperaturanalys maj = new Temperaturanalys();
+        maj.SkrivUtAllaDagar();
     }
 }
