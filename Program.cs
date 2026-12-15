@@ -6,13 +6,25 @@ class Program
 {
     static void Main(string[] args)
     {
+        // Så att °, å, ä och ö visas rätt i terminalen.
         Console.OutputEncoding = Encoding.UTF8;
 
+        // Skapa objektet – konstruktorn fyller arrayen.
         Temperaturanalys maj = new Temperaturanalys();
+
+        // User story 1: alla dagar.
         maj.SkrivUtAllaDagar();
-                
+
+        // User story 2: medeltemperatur.
         double medel = maj.BeraknaMedeltemperatur();
         Console.WriteLine($"Medeltemperatur: {medel:F1} °C");
-        
+
+        // ===== NYTT: User story 3 =====
+        List<int> varmaste = maj.HittaVarmasteDagar();
+        Console.WriteLine("Varmaste dagen/dagarna:");
+        foreach (int dag in varmaste)
+        {
+            Console.WriteLine($"  {dag} maj: {maj.HamtaTemperatur(dag):F1} °C");
+        }
     }
 }
