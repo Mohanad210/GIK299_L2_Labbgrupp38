@@ -10,5 +10,9 @@ class Program
 
         Temperaturanalys maj = new Temperaturanalys();
         maj.SkrivUtAllaDagar();
+                
+        double medel = maj.BeraknaMedeltemperatur();
+        Console.WriteLine($"Medeltemperatur: {medel:F1} °C");
+        
     }
 }
