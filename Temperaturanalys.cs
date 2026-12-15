@@ -29,5 +29,19 @@ internal class Temperaturanalys
             int dag = i + 1;   // index 0 = dag 1
             Console.WriteLine($"{dag} maj: {temperaturer[i]:F1} °C");
         }
+    } 
+    
+    // User story 2: räkna ut medeltemperaturen.
+    public double BeraknaMedeltemperatur()
+    {
+        double summa = 0;
+
+        foreach (double temp in temperaturer)
+        {
+            // Lägg ihop alla temperaturer
+            summa += temp;
+        }
+
+        return summa / temperaturer.Length;
     }
 }
