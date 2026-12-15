@@ -29,8 +29,8 @@ internal class Temperaturanalys
             int dag = i + 1;   // index 0 = dag 1
             Console.WriteLine($"{dag} maj: {temperaturer[i]:F1} °C");
         }
-    } 
-    
+    }
+
     // User story 2: räkna ut medeltemperaturen.
     public double BeraknaMedeltemperatur()
     {
@@ -43,5 +43,48 @@ internal class Temperaturanalys
         }
 
         return summa / temperaturer.Length;
+    }
+    // ===== NYTT: User story 3 =====
+
+       public double HittaHogstaTemperatur()
+    {
+        // Börja med första dagens temperatur som "högsta hittills".
+        // (Inte 0 – då blir det fel om alla dagar har minusgrader.)
+        double hogsta = temperaturer[0];
+
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            // Är dagens temperatur högre än den högsta hittills? Då byter vi.
+            if (temperaturer[i] > hogsta)
+            {
+                hogsta = temperaturer[i];
+            }
+        }
+
+        return hogsta;
+    }
+
+    // User story 3 (steg 2): hitta ALLA dagar som har den högsta temperaturen.
+    // Flera dagar kan ha samma högsta värde – då ska alla visas.
+    public List<int> HittaVarmasteDagar()
+    {
+        double hogsta = HittaHogstaTemperatur();
+        List<int> dagar = new List<int>();
+
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == hogsta)
+            {
+                dagar.Add(i + 1);   // index → dagnummer
+            }
+        }
+
+        return dagar;
+    }
+
+    // Hjälpmetod: hämta temperaturen för en viss dag (1–31).
+    public double HamtaTemperatur(int dag)
+    {
+        return temperaturer[dag - 1];   // dag 1 ligger på index 0
     }
 }
