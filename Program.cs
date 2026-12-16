@@ -26,5 +26,14 @@ class Program
         {
             Console.WriteLine($"  {dag} maj: {maj.HamtaTemperatur(dag):F1} °C");
         }
+
+        // User story 7: fråga efter ett tal och visa varmare dagar.
+        double troskel;
+        Console.Write("Ange tröskelvärde (t.ex. 12,5): ");
+        while (!double.TryParse(Console.ReadLine(), out troskel))
+        {
+            Console.Write("Det var inget tal, försök igen: ");
+        }
+        maj.SkrivUtDagarOver(troskel);
     }
 }
