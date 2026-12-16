@@ -88,6 +88,34 @@ internal class Temperaturanalys
         return temperaturer[dag - 1];   // dag 1 ligger på index 0
     }
 
+    // User story 8: visa dagen före, den valda dagen och dagen efter.
+    // 1 maj har ingen dag före och 31 maj har ingen dag efter.
+    public void SkrivUtDagMedGrannar(int dag)
+    {
+        // Dagen före – finns bara om dagen är 2 maj eller senare.
+        if (dag > 1)
+        {
+            Console.WriteLine($"  Dagen före:  {dag - 1} maj: {HamtaTemperatur(dag - 1):F1} °C");
+        }
+        else
+        {
+            Console.WriteLine("  Dagen före:  (ingen – 1 maj är första dagen)");
+        }
+
+        // Den valda dagen.
+        Console.WriteLine($"  Vald dag:    {dag} maj: {HamtaTemperatur(dag):F1} °C");
+
+        // Dagen efter – finns bara om dagen är 30 maj eller tidigare.
+        if (dag < temperaturer.Length)
+        {
+            Console.WriteLine($"  Dagen efter: {dag + 1} maj: {HamtaTemperatur(dag + 1):F1} °C");
+        }
+        else
+        {
+            Console.WriteLine("  Dagen efter: (ingen – 31 maj är sista dagen)");
+        }
+    }
+
     // User story 7: visa alla dagar som är varmare än ett visst tal.
     public void SkrivUtDagarOver(double troskelvarde)
     {
