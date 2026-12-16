@@ -43,5 +43,14 @@ class Program
             Console.Write("Det var inget tal, försök igen: ");
         }
         maj.SkrivUtDagarOver(troskel);
+
+        // User story 8: ange en dag och se dagen före, dagen och dagen efter.
+        int valdDag;
+        Console.Write("Ange en dag i maj (1-31): ");
+        while (!int.TryParse(Console.ReadLine(), out valdDag) || valdDag < 1 || valdDag > 31)
+        {
+            Console.Write("Ogiltig dag. Skriv ett heltal mellan 1 och 31: ");
+        }
+        maj.SkrivUtDagMedGrannar(valdDag);
     }
 }
