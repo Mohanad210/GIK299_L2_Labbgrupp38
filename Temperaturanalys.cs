@@ -44,9 +44,9 @@ internal class Temperaturanalys
 
         return summa / temperaturer.Length;
     }
-    // ===== NYTT: User story 3 =====
 
-       public double HittaHogstaTemperatur()
+    // User story 3 (steg 1): hitta den högsta temperaturen i maj.
+    public double HittaHogstaTemperatur()
     {
         // Börja med första dagens temperatur som "högsta hittills".
         // (Inte 0 – då blir det fel om alla dagar har minusgrader.)
@@ -87,7 +87,8 @@ internal class Temperaturanalys
     {
         return temperaturer[dag - 1];   // dag 1 ligger på index 0
     }
-        // User story 7: visa alla dagar som är varmare än ett visst tal.
+
+    // User story 7: visa alla dagar som är varmare än ett visst tal.
     public void SkrivUtDagarOver(double troskelvarde)
     {
         Console.WriteLine($"Dagar varmare än {troskelvarde:F1} °C:");
@@ -107,5 +108,41 @@ internal class Temperaturanalys
         {
             Console.WriteLine("  Ingen dag var varmare än det.");
         }
+    }
+
+    // User story 4 (steg 1): hitta den lägsta temperaturen i maj.
+    public double HittaLagstaTemperatur()
+    {
+        // Börja med första dagens temperatur som "lägsta hittills".
+        double lagsta = temperaturer[0];
+
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            // Är dagens temperatur lägre än den lägsta hittills? Då byter vi.
+            if (temperaturer[i] < lagsta)
+            {
+                lagsta = temperaturer[i];
+            }
+        }
+
+        return lagsta;
+    }
+
+    // User story 4 (steg 2): hitta ALLA dagar som har den lägsta temperaturen.
+    // Flera dagar kan ha samma lägsta värde – då ska alla visas.
+    public List<int> HittaKallasteDagar()
+    {
+        double lagsta = HittaLagstaTemperatur();
+        List<int> dagar = new List<int>();
+
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == lagsta)
+            {
+                dagar.Add(i + 1);   // index → dagnummer
+            }
+        }
+
+        return dagar;
     }
 }

@@ -19,10 +19,18 @@ class Program
         double medel = maj.BeraknaMedeltemperatur();
         Console.WriteLine($"Medeltemperatur: {medel:F1} °C");
 
-        // ===== NYTT: User story 3 =====
+        // User story 3: varmaste dagen/dagarna.
         List<int> varmaste = maj.HittaVarmasteDagar();
         Console.WriteLine("Varmaste dagen/dagarna:");
         foreach (int dag in varmaste)
+        {
+            Console.WriteLine($"  {dag} maj: {maj.HamtaTemperatur(dag):F1} °C");
+        }
+
+        // User story 4: kallaste dagen/dagarna.
+        List<int> kallaste = maj.HittaKallasteDagar();
+        Console.WriteLine("Kallaste dagen/dagarna:");
+        foreach (int dag in kallaste)
         {
             Console.WriteLine($"  {dag} maj: {maj.HamtaTemperatur(dag):F1} °C");
         }
