@@ -87,4 +87,25 @@ internal class Temperaturanalys
     {
         return temperaturer[dag - 1];   // dag 1 ligger på index 0
     }
+        // User story 7: visa alla dagar som är varmare än ett visst tal.
+    public void SkrivUtDagarOver(double troskelvarde)
+    {
+        Console.WriteLine($"Dagar varmare än {troskelvarde:F1} °C:");
+        int antal = 0;
+
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] > troskelvarde)
+            {
+                int dag = i + 1;
+                Console.WriteLine($"  {dag} maj: {temperaturer[i]:F1} °C");
+                antal++;
+            }
+        }
+
+        if (antal == 0)
+        {
+            Console.WriteLine("  Ingen dag var varmare än det.");
+        }
+    }
 }
