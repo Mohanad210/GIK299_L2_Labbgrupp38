@@ -35,6 +35,9 @@ class Program
             Console.WriteLine($"  {dag} maj: {maj.HamtaTemperatur(dag):F1} °C");
         }
 
+        // User story 9: vanligaste temperaturen.
+        maj.SkrivUtVanligasteTemperatur();
+
         // User story 7: fråga efter ett tal och visa varmare dagar.
         double troskel;
         Console.Write("Ange tröskelvärde (t.ex. 12,5): ");
