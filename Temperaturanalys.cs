@@ -114,8 +114,42 @@ internal class Temperaturanalys
         {
             Console.WriteLine("  Dagen efter: (ingen – 31 maj är sista dagen)");
         }
+        
     }
+// User story 6: skriv ut temperaturerna sorterade, stigande eller fallande.
+    // Vi sorterar KOPIOR – originalarrayen ändras inte, så US 1 och US 8
+    // visar fortfarande rätt temperatur för rätt dag efter sorteringen.
+    public void SkrivUtSorterat(bool stigande)
+    {
+        // Kopia av temperaturerna + en array med dagnumret för varje plats.
+        double[] sorteradeTemp = new double[temperaturer.Length];
+        int[] dagar = new int[temperaturer.Length];
 
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            sorteradeTemp[i] = temperaturer[i];
+            dagar[i] = i + 1;
+        }
+
+        // Sortera temperaturerna – dagarna flyttas med i samma ordning,
+        // så varje temperatur behåller sin dag.
+        Array.Sort(sorteradeTemp, dagar);
+
+        // Fallande = vänd på ordningen.
+        if (!stigande)
+        {
+            Array.Reverse(sorteradeTemp);
+            Array.Reverse(dagar);
+        }
+
+        string riktning = stigande ? "stigande" : "fallande";
+        Console.WriteLine($"Temperaturer sorterade ({riktning}):");
+
+        for (int i = 0; i < sorteradeTemp.Length; i++)
+        {
+            Console.WriteLine($"  {dagar[i]} maj: {sorteradeTemp[i]:F1} °C");
+        }
+    }
     // User story 7: visa alla dagar som är varmare än ett visst tal.
     public void SkrivUtDagarOver(double troskelvarde)
     {
