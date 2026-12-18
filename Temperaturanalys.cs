@@ -150,6 +150,20 @@ internal class Temperaturanalys
             Console.WriteLine($"  {dagar[i]} maj: {sorteradeTemp[i]:F1} °C");
         }
     }
+    // User story 5: räkna ut medianen, det mittersta värdet när
+    // temperaturerna står i storleksordning.
+    public double BeraknaMedian()
+    {
+        // Sortera en KOPIA, så att dagarnas ordning i originalet inte ändras.
+        double[] kopia = new double[temperaturer.Length];
+        Array.Copy(temperaturer, kopia, temperaturer.Length);
+        Array.Sort(kopia);
+
+        // 31 dagar: 31 / 2 = 15 (heltalsdivision). Index 15 är det 16:e
+        // värdet, med 15 värden före och 15 värden efter.
+        int mitten = kopia.Length / 2;
+        return kopia[mitten];
+    }
     // User story 7: visa alla dagar som är varmare än ett visst tal.
     public void SkrivUtDagarOver(double troskelvarde)
     {

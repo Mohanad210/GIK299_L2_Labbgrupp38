@@ -19,6 +19,10 @@ class Program
         double medel = maj.BeraknaMedeltemperatur();
         Console.WriteLine($"Medeltemperatur: {medel:F1} °C");
 
+        // User story 5: median.
+        double median = maj.BeraknaMedian();
+        Console.WriteLine($"Median: {median:F1} °C");
+
         // User story 3: varmaste dagen/dagarna.
         List<int> varmaste = maj.HittaVarmasteDagar();
         Console.WriteLine("Varmaste dagen/dagarna:");
@@ -50,9 +54,7 @@ class Program
         maj.SkrivUtSorterat(stigande);
 
         // User story 1 igen: visar att ordningen per dag är oförändrad.
-        maj.SkrivUtAllaDagar();
-        
-        // User story 7: fråga efter ett tal och visa varmare dagar.
+        maj.SkrivUtAllaDagar();// User story 7: fråga efter ett tal och visa varmare dagar.
         double troskel;
         Console.Write("Ange tröskelvärde (t.ex. 12,5): ");
         while (!double.TryParse(Console.ReadLine(), out troskel))
