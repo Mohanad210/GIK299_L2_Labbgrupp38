@@ -173,4 +173,43 @@ internal class Temperaturanalys
 
         return dagar;
     }
+
+    // User story 9: visa den/de vanligaste temperaturerna (avrundat till hela grader).
+    public void SkrivUtVanligasteTemperatur()
+    {
+        // Steg 1: ta reda på lägsta och högsta temperaturen i hela grader.
+        int lagsta = (int)Math.Round(HittaLagstaTemperatur(), MidpointRounding.AwayFromZero);
+        int hogsta = (int)Math.Round(HittaHogstaTemperatur(), MidpointRounding.AwayFromZero);
+
+        // Steg 2: en räknare för varje hel grad mellan lägsta och högsta.
+        // Plats 0 = lagsta grader, plats 1 = lagsta + 1 grader osv.
+        int[] antal = new int[hogsta - lagsta + 1];
+
+        // Steg 3: gå igenom alla dagar och räkna.
+        foreach (double temp in temperaturer)
+        {
+            int grader = (int)Math.Round(temp, MidpointRounding.AwayFromZero);
+            antal[grader - lagsta]++;
+        }
+
+        // Steg 4: hitta det högsta antalet.
+        int flest = 0;
+        foreach (int a in antal)
+        {
+            if (a > flest)
+            {
+                flest = a;
+            }
+        }
+
+        // Steg 5: skriv ut ALLA temperaturer som har det högsta antalet.
+        Console.WriteLine($"Vanligaste temperaturen (avrundat, {flest} dagar):");
+        for (int i = 0; i < antal.Length; i++)
+        {
+            if (antal[i] == flest)
+            {
+                Console.WriteLine($"  {i + lagsta} °C");
+            }
+        }
+    }
 }
